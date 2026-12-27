@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FULL HOUSE — Role-Based Sign-In &amp; Access</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e7ac1fb8c79aea9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-black': '#0E0E14',
+        'cinema-red': '#C8102E',
+        'on-cinema-red': '#FFFFFF',
+        'metallic-gold': '#D4AF37',
+        'on-metallic-gold': '#1B1500',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFDAD8',
+        'light-secondary': '#735C00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED65B',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006E87',
+        'light-on-tertiary-container': '#B6EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B21',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DBD9E1',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FB',
+        'light-surface-container': '#F0ECF5',
+        'light-surface-container-high': '#EAE7F0',
+        'light-surface-container-highest': '#E4E1EA',
+        'light-on-surface': '#1B1B21',
+        'light-surface-variant': '#FFDAD8',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'light-inverse-surface': '#303036',
+        'light-inverse-on-surface': '#F2EFF8',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#E9C349',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#AF8D11',
+        'dark-on-secondary-container': '#281E00',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#006E87',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131319',
+        'dark-on-background': '#E4E1EA',
+        'dark-surface': '#131319',
+        'dark-surface-dim': '#131319',
+        'dark-surface-bright': '#39383F',
+        'dark-surface-container-lowest': '#0E0E14',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#1F1F25',
+        'dark-surface-container-high': '#2A2930',
+        'dark-surface-container-highest': '#34343B',
+        'dark-on-surface': '#E4E1EA',
+        'dark-surface-variant': '#5C403F',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+        'dark-inverse-surface': '#E4E1EA',
+        'dark-inverse-on-surface': '#303036',
+        'dark-inverse-primary': '#BF0229',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'editorial-md': ['22px', { lineHeight: '28px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen">
+
+  <div class="min-h-screen flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-5xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-metallic-gold/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left 5 Cols: Brand & Ecosystem Pitch -->
+      <section class="lg:col-span-5 relative bg-midnight-black p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2wweVpQuNeJGIJlZ3vLhARklq31ohTuY0qb6b_g0__NXkZEDULmJ0kKjW_g2kPuwx6643ZWZikUzqB1m4equrZ9lDqXrPMgSV8YL6zvBePgpwaouIwWBm8qsX9QxnJDPZm5-uGuNINdz7eKr71Kuhhx3r_UbbUAoFskM2Bqq23BOsqEp_YWs3xtWQRr0og_nsr3RpgLDTZVl0VwMayY-as_wX9zCXSqtoJ3U572HT-0NqLwdHxIphxQMJb5hIzA" alt="FULL HOUSE Cinema Premiere" class="absolute inset-0 w-full h-full object-cover opacity-30" data-stitch-original-src="2c5997c77d9eac41===../../images/hero_cinema_premiere.jpg">
+        <div class="relative z-10 flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded bg-cinema-red flex items-center justify-center text-on-cinema-red">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">theaters</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-widest">FULL HOUSE</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">YOUR CINEMA. YOUR EXPERIENCE.</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold tracking-widest">UNIFIED MULTI-CITY ECOSYSTEM</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            ONE ACCOUNT. EVERY SCREEN.
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Discover movies across 42+ cities, preview seats in 3D, pre-order gourmet combos, reserve parking, or manage theatre operations via Supabase Auth RBAC.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex items-center gap-gutter-sm flex-wrap">
+          <span class="px-gutter-sm py-1 rounded bg-midnight-black/80 border border-metallic-gold/50 font-label text-label-sm text-metallic-gold">
+            <span data-design-text-token="label-sm">SUPABASE AUTH</span>
+          </span>
+          <span class="px-gutter-sm py-1 rounded bg-midnight-black/80 border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <span data-design-text-token="label-sm">GPS + MULTI-CITY</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Right 7 Cols: Role Switcher & Auth Form -->
+      <section class="lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between flex-wrap gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-auth-mode="signin" class="auth-mode-btn px-gutter-md py-1.5 rounded bg-cinema-red text-on-cinema-red font-label text-label-lg">
+                <span data-design-text-token="label-lg">Sign In</span>
+              </button>
+              <button type="button" data-auth-mode="register" class="auth-mode-btn px-gutter-md py-1.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">Create Account</span>
+              </button>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">JWT + ROLE VERIFIED</span>
+          </div>
+
+          <!-- Role Portal Selector -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SELECT PORTAL ROLE</span>
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <button type="button" data-role="Moviegoer" class="role-chip px-gutter-sm py-1.5 rounded-full bg-metallic-gold text-on-metallic-gold font-label text-label-sm">
+                <span data-design-text-token="label-sm">Moviegoer</span>
+              </button>
+              <button type="button" data-role="Theatre Admin" class="role-chip px-gutter-sm py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Theatre Admin</span>
+              </button>
+              <button type="button" data-role="Food Staff" class="role-chip px-gutter-sm py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Food Staff</span>
+              </button>
+              <button type="button" data-role="Parking Staff" class="role-chip px-gutter-sm py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Parking Staff</span>
+              </button>
+              <button type="button" data-role="Super Admin" class="role-chip px-gutter-sm py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Super Admin</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Auth Form -->
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <div id="name-field" hidden class="flex flex-col gap-gutter-xs">
+              <label for="full-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">FULL NAME</label>
+              <input id="full-name" type="text" placeholder="Aarav Sharma" class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface px-gutter-md py-2.5">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="auth-email" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">EMAIL ADDRESS</label>
+              <input id="auth-email" type="email" value="aarav@fullhouse.cinema" class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface px-gutter-md py-2.5">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="auth-password" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PASSWORD</label>
+                <a href="#reset" data-design-text-token="body-sm" class="font-body text-body-sm text-metallic-gold hover:underline">Forgot password?</a>
+              </div>
+              <input id="auth-password" type="password" value="••••••••••••" class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface px-gutter-md py-2.5">
+            </div>
+
+            <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded bg-cinema-red text-on-cinema-red hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Continue as Moviegoer</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Location Onboarding & Social Auth -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Auto-detect your city on sign-in via GPS &amp; Nominatim
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">42 CITIES READY</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modeBtns = document.querySelectorAll('.auth-mode-btn');
+      const nameField = document.getElementById('name-field');
+      const roleChips = document.querySelectorAll('.role-chip');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      let currentRole = 'Moviegoer';
+      let currentMode = 'signin';
+
+      function updateSubmit() {
+        const span = submitBtn && submitBtn.querySelector('[data-design-text-token]');
+        if (span) {
+          span.textContent = (currentMode === 'signin' ? 'Continue as ' : 'Register as ') + currentRole;
+        }
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.getAttribute('data-auth-mode');
+          modeBtns.forEach((b) => {
+            b.classList.remove('bg-cinema-red', 'text-on-cinema-red');
+            b.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          btn.classList.add('bg-cinema-red', 'text-on-cinema-red');
+          if (nameField) {
+            if (currentMode === 'register') nameField.removeAttribute('hidden');
+            else nameField.setAttribute('hidden', 'true');
+          }
+          updateSubmit();
+        });
+      });
+
+      roleChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          currentRole = chip.getAttribute('data-role');
+          roleChips.forEach((c) => {
+            c.classList.remove('bg-metallic-gold', 'text-on-metallic-gold');
+            c.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          });
+          chip.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          chip.classList.add('bg-metallic-gold', 'text-on-metallic-gold');
+          updateSubmit();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

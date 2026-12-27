@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FULL HOUSE — Location &amp; Theatre Discovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e7ac1fb8c79aea9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-black': '#0E0E14',
+        'cinema-red': '#C8102E',
+        'on-cinema-red': '#FFFFFF',
+        'metallic-gold': '#D4AF37',
+        'on-metallic-gold': '#1B1500',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFDAD8',
+        'light-secondary': '#735C00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED65B',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006E87',
+        'light-on-tertiary-container': '#B6EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B21',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DBD9E1',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FB',
+        'light-surface-container': '#F0ECF5',
+        'light-surface-container-high': '#EAE7F0',
+        'light-surface-container-highest': '#E4E1EA',
+        'light-on-surface': '#1B1B21',
+        'light-surface-variant': '#FFDAD8',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'light-inverse-surface': '#303036',
+        'light-inverse-on-surface': '#F2EFF8',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#E9C349',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#AF8D11',
+        'dark-on-secondary-container': '#281E00',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#006E87',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131319',
+        'dark-on-background': '#E4E1EA',
+        'dark-surface': '#131319',
+        'dark-surface-dim': '#131319',
+        'dark-surface-bright': '#39383F',
+        'dark-surface-container-lowest': '#0E0E14',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#1F1F25',
+        'dark-surface-container-high': '#2A2930',
+        'dark-surface-container-highest': '#34343B',
+        'dark-on-surface': '#E4E1EA',
+        'dark-surface-variant': '#5C403F',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+        'dark-inverse-surface': '#E4E1EA',
+        'dark-inverse-on-surface': '#303036',
+        'dark-inverse-primary': '#BF0229',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'editorial-md': ['22px', { lineHeight: '28px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Persistent Top App Shell (Matched verbatim with MovieDiscoveryDesktop; Theatres active) -->
+    <header class="sticky top-0 z-30 bg-midnight-black border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-9 h-9 rounded bg-cinema-red flex items-center justify-center text-on-cinema-red">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">theaters</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-widest">FULL HOUSE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">YOUR CINEMA. YOUR EXPERIENCE.</span>
+            </div>
+          </a>
+
+          <!-- Multi-City & Auto-Location Selector Chip -->
+          <button id="td-city-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-metallic-gold text-metallic-gold hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">my_location</span>
+            <span id="td-city-name" data-design-text-token="label-lg" class="font-label text-label-lg">Bengaluru</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#movies" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Movies</span>
+          </a>
+          <a href="#theatres" class="font-label text-label-lg text-metallic-gold border-b-2 border-metallic-gold py-1">
+            <span data-design-text-token="label-lg">Theatres</span>
+          </a>
+          <a href="#passes" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">My Passes</span>
+          </a>
+          <a href="#rewards" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Rewards</span>
+          </a>
+        </nav>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-metallic-gold text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cinema AI</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded border border-metallic-gold bg-light-surface-container-low dark:bg-dark-surface-container-low text-metallic-gold hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Operator Hub</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Geolocation & Multi-City Control Bar -->
+      <section aria-label="Location Detection and City Selection" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-metallic-gold flex items-center justify-center text-metallic-gold shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gps_fixed</span>
+          </span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                THEATRES NEAR YOU · BENGALURU, INDIA
+              </h1>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-success text-on-success font-label text-label-sm">
+                <span data-design-text-token="label-sm">GPS + NOMINATIM VERIFIED</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              PostGIS Radius: 15 km · Sorted by Distance · Live Food Menus &amp; Parking Bays
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <button id="detect-gps-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-metallic-gold text-body-md" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-lg">Re-Detect GPS</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button data-city="Mumbai" type="button" class="quick-city px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-sm">Mumbai</span>
+            </button>
+            <button data-city="Delhi NCR" type="button" class="quick-city px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-sm">Delhi NCR</span>
+            </button>
+            <button data-city="Chennai" type="button" class="quick-city px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-sm">Chennai</span>
+            </button>
+            <button data-city="London" type="button" class="quick-city px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-sm">London</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split Workspace: Left 7 Cols Distance-Sorted Theatres | Right 5 Cols Interactive Map & Location-Aware AI -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Distance-Sorted Nearby Theatres -->
+        <section aria-label="Nearby Theatres List" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- Theatre 1 -->
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-metallic-gold p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">PVR Director&#39;s Cut · Indiranagar</h2>
+                  <span class="px-gutter-sm py-0.5 rounded-sm bg-metallic-gold text-on-metallic-gold font-label text-label-sm">
+                    <span data-design-text-token="label-sm">AI BEST MATCH</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  IMAX Laser · Dolby Atmos · 3D Auditorium Ready · ₹320–₹680
+                </p>
+              </div>
+              <span class="font-label text-label-lg text-success tabular-nums shrink-0"><span data-design-text-token="label-lg">1.8 km</span></span>
+            </div>
+
+            <!-- Location-Specific Food & Parking Availability -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">4W &amp; 2W Parking</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">24 BAYS FREE</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Artisan Kitchen</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">QR PICKUP LIVE</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"><span data-design-text-token="label-sm">7:30 PM</span></span>
+                <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"><span data-design-text-token="label-sm">10:15 PM</span></span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-metallic-gold font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Directions</span>
+                </button>
+                <button type="button" class="px-gutter-md py-2 rounded bg-cinema-red text-on-cinema-red hover:bg-light-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">View Shows</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Theatre 2 -->
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">INOX Insignia · MG Road</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  4K Laser · Recliner Lounge · Valet &amp; 2W Lot · ₹280–₹560
+                </p>
+              </div>
+              <span class="font-label text-label-lg text-success tabular-nums shrink-0"><span data-design-text-token="label-lg">3.4 km</span></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Basement Parking</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">6 BAYS LEFT</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Lounge Menu</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">IN-SEAT DELIVERY</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"><span data-design-text-token="label-sm">6:45 PM</span></span>
+                <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"><span data-design-text-token="label-sm">9:50 PM</span></span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-metallic-gold font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Directions</span>
+                </button>
+                <button type="button" class="px-gutter-md py-2 rounded bg-cinema-red text-on-cinema-red hover:bg-light-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">View Shows</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Theatre 3 -->
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Cinepolis VIP · Koramangala</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  4DX · Dolby 7.1 · EV &amp; 2W Charging Bays · ₹240–₹490
+                </p>
+              </div>
+              <span class="font-label text-label-lg text-success tabular-nums shrink-0"><span data-design-text-token="label-lg">5.2 km</span></span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"><span data-design-text-token="label-sm">7:15 PM</span></span>
+                <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm tabular-nums text-light-on-surface dark:text-dark-on-surface"><span data-design-text-token="label-sm">10:30 PM</span></span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-metallic-gold font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Directions</span>
+                </button>
+                <button type="button" class="px-gutter-md py-2 rounded bg-cinema-red text-on-cinema-red hover:bg-light-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">View Shows</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right: Interactive Map Discovery & Location-Aware AI Insights -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <!-- Interactive Map Canvas -->
+          <div class="rounded-lg bg-midnight-black border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-metallic-gold">INTERACTIVE THEATRE MAP</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">POSTGIS LIVE PINS</span>
+            </div>
+
+            <svg viewBox="0 0 420 280" class="w-full rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant" aria-label="Nearby theatres map">
+              <!-- Subtle Road Grid -->
+              <line x1="0" y1="70" x2="420" y2="70" stroke="#2A2930" stroke-width="2"></line>
+              <line x1="0" y1="160" x2="420" y2="160" stroke="#2A2930" stroke-width="3"></line>
+              <line x1="120" y1="0" x2="120" y2="280" stroke="#2A2930" stroke-width="2"></line>
+              <line x1="270" y1="0" x2="270" y2="280" stroke="#2A2930" stroke-width="3"></line>
+              <!-- Distance Rings -->
+              <circle cx="200" cy="145" r="55" fill="none" stroke="#D4AF37" stroke-opacity="0.25" stroke-dasharray="4 4"></circle>
+              <circle cx="200" cy="145" r="110" fill="none" stroke="#D4AF37" stroke-opacity="0.15" stroke-dasharray="4 4"></circle>
+              <!-- User GPS Location -->
+              <circle cx="200" cy="145" r="10" fill="#22C55E" fill-opacity="0.25"></circle>
+              <circle cx="200" cy="145" r="5" fill="#22C55E"></circle>
+              <!-- Theatre Pin 1 (1.8 km) -->
+              <circle cx="255" cy="115" r="12" fill="#C8102E" stroke="#D4AF37" stroke-width="2"></circle>
+              <text x="255" y="119" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">1</text>
+              <!-- Theatre Pin 2 (3.4 km) -->
+              <circle cx="135" cy="100" r="11" fill="#1F1F25" stroke="#D4AF37" stroke-width="2"></circle>
+              <text x="135" y="104" text-anchor="middle" fill="#D4AF37" font-size="10" font-weight="bold">2</text>
+              <!-- Theatre Pin 3 (5.2 km) -->
+              <circle cx="290" cy="215" r="11" fill="#1F1F25" stroke="#D4AF37" stroke-width="2"></circle>
+              <text x="290" y="219" text-anchor="middle" fill="#D4AF37" font-size="10" font-weight="bold">3</text>
+            </svg>
+          </div>
+
+          <!-- Location-Aware AI Insight Card -->
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-metallic-gold p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-metallic-gold text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Location-Aware AI Forecast</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              <strong>PVR Director&#39;s Cut</strong> (1.8 km) is predicted at 68% occupancy for the 7:30 PM IMAX show with 24 parking bays free—book now before surge demand at 8:00 PM.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

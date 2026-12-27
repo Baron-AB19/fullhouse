@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FULL HOUSE — Watchlist, Rewards &amp; History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e7ac1fb8c79aea9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-black': '#0E0E14',
+        'cinema-red': '#C8102E',
+        'on-cinema-red': '#FFFFFF',
+        'metallic-gold': '#D4AF37',
+        'on-metallic-gold': '#1B1500',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271800',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFDAD8',
+        'light-secondary': '#735C00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED65B',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006E87',
+        'light-on-tertiary-container': '#B6EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B21',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DBD9E1',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FB',
+        'light-surface-container': '#F0ECF5',
+        'light-surface-container-high': '#EAE7F0',
+        'light-surface-container-highest': '#E4E1EA',
+        'light-on-surface': '#1B1B21',
+        'light-surface-variant': '#FFDAD8',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'light-inverse-surface': '#303036',
+        'light-inverse-on-surface': '#F2EFF8',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#E9C349',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#AF8D11',
+        'dark-on-secondary-container': '#281E00',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#006E87',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131319',
+        'dark-on-background': '#E4E1EA',
+        'dark-surface': '#131319',
+        'dark-surface-dim': '#131319',
+        'dark-surface-bright': '#39383F',
+        'dark-surface-container-lowest': '#0E0E14',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#1F1F25',
+        'dark-surface-container-high': '#2A2930',
+        'dark-surface-container-highest': '#34343B',
+        'dark-on-surface': '#E4E1EA',
+        'dark-surface-variant': '#5C403F',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+        'dark-inverse-surface': '#E4E1EA',
+        'dark-inverse-on-surface': '#303036',
+        'dark-inverse-primary': '#BF0229',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'editorial-md': ['22px', { lineHeight: '28px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Persistent Top App Shell -->
+    <header class="sticky top-0 z-30 bg-midnight-black border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-9 h-9 rounded bg-cinema-red flex items-center justify-center text-on-cinema-red">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">theaters</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-widest">FULL HOUSE</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">YOUR CINEMA. YOUR EXPERIENCE.</span>
+            </div>
+          </a>
+
+          <button type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-metallic-gold text-metallic-gold">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Bengaluru</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#movies" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1">
+            <span data-design-text-token="label-lg">Movies</span>
+          </a>
+          <a href="#theatres" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1">
+            <span data-design-text-token="label-lg">Theatres</span>
+          </a>
+          <a href="#passes" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1">
+            <span data-design-text-token="label-lg">My Passes</span>
+          </a>
+          <a href="#rewards" class="font-label text-label-lg text-metallic-gold border-b-2 border-metallic-gold py-1">
+            <span data-design-text-token="label-lg">Rewards</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <button type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold">
+            <span class="material-symbols-outlined text-metallic-gold text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cinema AI</span>
+          </button>
+          <button type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded border border-metallic-gold bg-light-surface-container-low dark:bg-dark-surface-container-low text-metallic-gold">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Operator Hub</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Loyalty Tier Hero Banner -->
+      <section aria-label="Loyalty Tier Summary" class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-metallic-gold p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-metallic-gold text-on-metallic-gold font-label text-label-sm">
+              <span data-design-text-token="label-sm">GOLD PREMIERE MEMBER</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">520 pts to Platinum</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            2,480 FULL HOUSE POINTS
+          </h1>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+            <div class="h-full w-4/5 bg-metallic-gold rounded-full"></div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Earn points on every IMAX ticket, pre-ordered F&amp;B combo, and smart parking reservation across all 42 cities.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+          <button type="button" class="redeem-btn p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold flex flex-col items-start gap-gutter-xs text-left">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold tabular-nums">500 PTS</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Free 4W Parking</span>
+          </button>
+          <button type="button" class="redeem-btn p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold flex flex-col items-start gap-gutter-xs text-left">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold tabular-nums">900 PTS</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Popcorn Combo</span>
+          </button>
+          <button type="button" class="redeem-btn p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-metallic-gold flex flex-col items-start gap-gutter-xs text-left">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold tabular-nums">1,500 PTS</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">IMAX Upgrade</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Watchlist & AI Picks -->
+      <section aria-label="Personalized Watchlist" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between flex-wrap gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">YOUR WATCHLIST &amp; AI PICKS</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Matched to Bengaluru IMAX &amp; Dolby Atmos availability</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">4 SAVED TITLES</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXSmIGkLWB06aTEosuEdf9MBXphm3wx9osR4Q1SxYNkK_JB4tD2ZcYrTKWgdAP2w5hOo2nmrrVpgOy11uz9iHzeOGtFDWgL8F1Z1hVUmFz6xhtwP7mMn9p4o1yAxSYQEhrE_YAYAmDaMHoDKSQ5vvve1NYGmvy2ayaUhX5LkR9Rh9YDKqCu6-eGboJjLmrTJy5J0kXiMgBkMO1XYfZYZDy4gqBWYX5As3zTqR90w6UpF24wr_ceQ" alt="Eclipse Horizon poster" class="w-full h-56 object-cover" data-stitch-original-src="df4a629f8d72e85a===../../images/poster_scifi.jpg">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">98% AI MATCH · NOW SHOWING</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Eclipse Horizon</h3>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-cinema-red text-on-cinema-red font-label text-label-lg">
+                <span data-design-text-token="label-lg">Book in Bengaluru</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA33yzN-tIB903u0OFq13ow0rRV6xDJyF1ZNizbV4kqeUWxn9DFPj7uAgTMsmrLaG4J-7w75It5P6vrmUmXMMJvksbgCsYyGSBdkUOGTRLZDfhGDfdwG5aq-esRYoC8EfW4uqZ4HZAeqqtkCZwNiSvDQjr4xLoGtUuGpBCw_CgA_WAJKxZYtfmokCV1_GvSkcpu2sB_IgRwNpeK2V1kahh1p0nspg8bdJ-QPytZjXlGuEWeVvTkxgfPcqpN" alt="Kaveri Chronicles poster" class="w-full h-56 object-cover" data-stitch-original-src="b3a698678f454186===../../images/poster_kollywood.jpg">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-metallic-gold">94% AI MATCH · KOLLYWOOD</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Kaveri Chronicles</h3>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-cinema-red text-on-cinema-red font-label text-label-lg">
+                <span data-design-text-token="label-lg">Book in Bengaluru</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXlOS3PVaHdMFkZuplYeEdU0vWWNkIw5LruvmJwsWjrFCpvACOTvxJz2Xtt8wO585ZtBfx9W2hSxoyb9NCilxeMM1vTNzMmgkjNK9QaEDyrcWlrbR7NxgLWXzN2BqByqK2TsI3jRVNXQ1rj2h1wHxcvAKaL_n0LVZxcbR0k4fA_x-Wbq2TBax60EVJuBpZ6mlnkj4NN2RZ1pv7Pw3GaywdgutpzNFNJQDNyKRdfHamBAbkY_UWuWftRl8" alt="Midnight Sovereign poster" class="w-full h-56 object-cover" data-stitch-original-src="231cc12ee5a687f0===../../images/poster_hollywood.jpg">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RELEASING NEXT FRIDAY</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Midnight Sovereign</h3>
+              </div>
+              <button type="button" class="notify-btn w-full py-2 rounded border border-metallic-gold text-metallic-gold font-label text-label-lg">
+                <span data-design-text-token="label-lg">Notify When Open</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFZDoLTlyklXSwPUFewBI-ihwBtGKVF72s-7V4CdqidN9ZDRuV6bKOk1g4wsE-YLaSBe4nvCA7EIY0YzzDJmC6SVnQLx5Nz5TiqsqwuxyoYbvCdMey8VQYcJgNUlisieHi4zIjM09dH90n3k3Sq1thMK9q2RftwVZkkcADap4LqOsn3PItREoV897bZ_A-NIeTPw9jOGiMXATSuuKJXNjjq3wkT7MBMqMUKB3nGbJjPLX9F8Cya-15gkzE" alt="Royal Mirage poster" class="w-full h-56 object-cover" data-stitch-original-src="d714a726dc31238a===../../images/poster_bollywood.jpg">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">91% AI MATCH · BOLLYWOOD</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Royal Mirage</h3>
+              </div>
+              <button type="button" class="w-full py-2 rounded bg-cinema-red text-on-cinema-red font-label text-label-lg">
+                <span data-design-text-token="label-lg">Book in Bengaluru</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Booking History & Reviews -->
+      <section aria-label="Booking History and Reviews" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">BOOKING HISTORY &amp; REVIEWS</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">UPCOMING · TONIGHT 7:30 PM</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Eclipse Horizon · Orion Grand IMAX</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Seats G8–G10 · Food + 4W Parking · ₹2,395</span>
+            </div>
+            <button type="button" class="px-gutter-md py-2 rounded border border-metallic-gold text-metallic-gold font-label text-label-sm">
+              <span data-design-text-token="label-sm">Open QR Pass</span>
+            </button>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">COMPLETED · 18 DEC · MUMBAI</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Velvet Horizon · Palazzo Luxe IMAX</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-metallic-gold tabular-nums">Rated 5 ★ · Earned +180 Points</span>
+            </div>
+            <button type="button" class="px-gutter-md py-2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Edit Review</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.redeem-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.add('border-metallic-gold');
+        });
+      });
+      document.querySelectorAll('.notify-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = btn.querySelector('[data-design-text-token]');
+          if (s) s.textContent = 'Alert Enabled';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

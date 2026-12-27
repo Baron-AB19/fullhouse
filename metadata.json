@@ -1,0 +1,6 @@
+{
+  "name": "FULL HOUSE",
+  "description": "Multi-city cinema & theatre ecosystem featuring movie discovery, theatre map, 2D/3D seat booking, unified QR pass, rewards, and role-based operations consoles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
