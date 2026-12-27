@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Auditorium3DViewer } from '../components/Auditorium3DViewer';
-import { buildAuditoriumLayout, formatMoney } from '../data/mockData';
+import { buildAuditoriumLayout, formatMoney, getMovieLanguages } from '../data/mockData';
 import { pickNextFreeBayLabel } from '../data/parkingData';
 import { getScreensAtShowtime } from '../data/scheduleData';
 import type { BookingRecord, Movie, ParkingBay, SeatConfig, Theatre, TheatreSize } from '../types';
@@ -11,11 +11,19 @@ interface SeatBookingViewProps {
   theatre: Theatre;
   showtime: string;
   initialScreenSize?: TheatreSize | null;
+  initialLanguage?: string | null;
+  initialAudioType?: 'Original' | 'Dubbed' | null;
   currentCity: string;
   maintenanceSeatIds: string[];
   parkingBays?: ParkingBay[];
   onBack: () => void;
-  onSwitchSlot?: (movieId: string, showtime: string, screenSize: TheatreSize) => void;
+  onSwitchSlot?: (
+    movieId: string,
+    showtime: string,
+    screenSize: TheatreSize,
+    language?: string,
+    audioType?: 'Original' | 'Dubbed'
+  ) => void;
   onConfirmBooking: (booking: BookingRecord) => void;
 }
 
@@ -43,6 +51,8 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
   theatre,
   showtime,
   initialScreenSize,
+  initialLanguage,
+  initialAudioType,
   currentCity,
   maintenanceSeatIds,
   parkingBays = [],
@@ -50,10 +60,17 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
   onSwitchSlot,
   onConfirmBooking,
 }) => {
+  const movieLangs = useMemo(() => getMovieLanguages(movie), [movie]);
   const [hallSize, setHallSize] = useState<TheatreSize>(
     initialScreenSize || theatre.auditoriumSize || 'big'
   );
   const [activeShowtime, setActiveShowtime] = useState<string>(showtime);
+  const [activeLanguage, setActiveLanguage] = useState<string>(
+    initialLanguage || movieLangs.original
+  );
+  const [activeAudioType, setActiveAudioType] = useState<'Original' | 'Dubbed'>(
+    initialAudioType || (initialLanguage && initialLanguage !== movieLangs.original ? 'Dubbed' : 'Original')
+  );
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
   const [zoomPct, setZoomPct] = useState<number>(100);
   const [quickQty, setQuickQty] = useState<number>(2);
@@ -68,8 +85,8 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
 
   const screenRotation = useMemo(() => {
     const list = movies && movies.length > 0 ? movies : [movie];
-    return getScreensAtShowtime(theatre, list, activeShowtime);
-  }, [theatre, movies, movie, activeShowtime]);
+    return getScreensAtShowtime(theatre, list, activeShowtime, currentCity);
+  }, [theatre, movies, movie, activeShowtime, currentCity]);
 
   useEffect(() => {
     setHallSize(initialScreenSize || theatre.auditoriumSize || 'big');
@@ -78,6 +95,20 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
   useEffect(() => {
     setActiveShowtime(showtime);
   }, [showtime]);
+
+  useEffect(() => {
+    const nextLang = initialLanguage && movieLangs.all.includes(initialLanguage)
+      ? initialLanguage
+      : movieLangs.original;
+    setActiveLanguage(nextLang);
+    setActiveAudioType(
+      initialAudioType && nextLang === initialLanguage
+        ? initialAudioType
+        : nextLang === movieLangs.original
+          ? 'Original'
+          : 'Dubbed'
+    );
+  }, [movie.id, movieLangs.original, initialLanguage, initialAudioType]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -193,6 +224,8 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
         id: bookingId,
         movieTitle: movie.title,
         format: movie.format.split('·')[0].trim(),
+        language: activeLanguage,
+        audioType: activeAudioType,
         theatreName: theatre.shortName,
         audi: `${activeHallMeta.audiName} (${layout.totalSeats} Seats)`,
         city: currentCity,
@@ -264,7 +297,8 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
               </button>
               <div className="flex flex-col">
                 <h1 className="font-headline text-title-md sm:text-title-lg text-dark-on-surface">
-                  {movie.title.toUpperCase()} · {movie.format.split('·')[0].trim().toUpperCase()}
+                  {movie.title.toUpperCase()} · {movie.format.split('·')[0].trim().toUpperCase()} · {activeLanguage.toUpperCase()}
+                  {activeAudioType === 'Dubbed' ? ' (DUB)' : ''}
                 </h1>
                 <p className="font-body text-body-sm text-dark-on-surface-variant tabular-nums">
                   {theatre.name} · {activeHallMeta.shortLabel} ({layout.totalSeats} Seats) · Today, {activeShowtime}
@@ -345,6 +379,36 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
             </div>
           </div>
 
+          {/* Audio Language & Regional Dub Selector */}
+          <div className="flex items-center gap-1.5 flex-wrap pt-2 border-t border-dark-outline-variant/60">
+            <span className="font-label text-[11px] text-dark-on-surface-variant mr-1">
+              AUDIO LANGUAGE:
+            </span>
+            {movieLangs.all.map((lang) => {
+              const isOrig = lang === movieLangs.original;
+              const active = activeLanguage === lang;
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => {
+                    setActiveLanguage(lang);
+                    setActiveAudioType(isOrig ? 'Original' : 'Dubbed');
+                  }}
+                  className={`px-2.5 py-1 rounded-sm border font-label text-[11px] cursor-pointer transition-colors ${
+                    active
+                      ? isOrig
+                        ? 'bg-metallic-gold border-metallic-gold text-on-metallic-gold'
+                        : 'bg-dark-surface-container-highest border-metallic-gold text-metallic-gold'
+                      : 'bg-dark-surface-container-high border-dark-outline-variant text-dark-on-surface hover:border-metallic-gold'
+                  }`}
+                >
+                  {lang} · {isOrig ? 'ORIGINAL' : 'DUBBED'}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Live Simultaneous Screens & Next-Show Rotation Bar */}
           {movies && movies.length > 0 && (
             <div className="pt-2 border-t border-dark-outline-variant/60 flex flex-col gap-2">
@@ -366,7 +430,9 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
                       onClick={() => {
                         setHallSize(sc.size);
                         setActiveShowtime(sc.showtime);
-                        onSwitchSlot?.(sc.movie.id, sc.showtime, sc.size);
+                        setActiveLanguage(sc.language);
+                        setActiveAudioType(sc.audioType);
+                        onSwitchSlot?.(sc.movie.id, sc.showtime, sc.size, sc.language, sc.audioType);
                       }}
                       className={`px-3 py-1.5 rounded border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                         isCurrentScreen
@@ -376,7 +442,7 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
                     >
                       <div className="min-w-0">
                         <span className="block font-label text-[10px] text-dark-on-surface-variant">
-                          {sc.screenName} · {sc.sizeLabel} ({sc.seatsCount})
+                          {sc.screenName} · {sc.sizeLabel} ({sc.seatsCount}) · {sc.language} {sc.audioType === 'Dubbed' ? 'DUB' : ''}
                         </span>
                         <span className="block font-title text-[12px] text-dark-on-surface truncate">
                           {sc.movie.title}
@@ -713,7 +779,7 @@ export const SeatBookingView: React.FC<SeatBookingViewProps> = ({
               BOOKING SUMMARY
             </h2>
             <p className="font-body text-body-sm text-dark-on-surface-variant">
-              {activeHallMeta.shortLabel} · {layout.totalSeats}-Seat Hall
+              {activeHallMeta.shortLabel} · {layout.totalSeats}-Seat Hall · {activeLanguage} ({activeAudioType})
             </p>
           </div>
 

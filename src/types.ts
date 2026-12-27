@@ -40,6 +40,8 @@ export interface Movie {
   reviewsCount?: string;
   matchScore?: number;
   releaseDate?: string;
+  originalLanguage?: string;
+  dubbedLanguages?: string[];
 }
 
 export type TheatreSize = 'big' | 'medium' | 'small' | 'tiny';
@@ -81,6 +83,8 @@ export interface BookingRecord {
   id: string;
   movieTitle: string;
   format: string;
+  language?: string;
+  audioType?: 'Original' | 'Dubbed';
   theatreName: string;
   audi: string;
   city: string;

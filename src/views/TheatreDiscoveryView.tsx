@@ -1,6 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { getTheatresForCity, SUPPORTED_CITIES } from '../data/mockData';
-import { buildTheatreScreenMatrix } from '../data/scheduleData';
+import {
+  ALL_SHOW_LANGUAGES,
+  getTheatresForCity,
+  LANGUAGE_SHORT_CODES,
+  SUPPORTED_CITIES,
+} from '../data/mockData';
+import {
+  buildTheatreScreenMatrix,
+  type ShowTimeBucket,
+  type TimeSlotMatrixRow,
+} from '../data/scheduleData';
 import type { Movie, Theatre, TheatreSize } from '../types';
 
 interface TheatreDiscoveryViewProps {
@@ -12,7 +21,9 @@ interface TheatreDiscoveryViewProps {
     theatreId: string,
     showtime?: string,
     movieId?: string,
-    screenSize?: TheatreSize
+    screenSize?: TheatreSize,
+    language?: string,
+    audioType?: 'Original' | 'Dubbed'
   ) => void;
   onOpenDirections: (theatre: Theatre) => void;
 }
@@ -25,7 +36,16 @@ const SIZE_FILTERS: { id: 'all' | TheatreSize; label: string }[] = [
   { id: 'tiny', label: 'Very Small (50+)' },
 ];
 
-type SortMode = 'distance' | 'screens' | 'shows';
+const TIME_FILTERS: { id: ShowTimeBucket; label: string }[] = [
+  { id: 'all', label: 'All Times' },
+  { id: 'morning', label: 'Morning (<12 PM)' },
+  { id: 'afternoon', label: 'Afternoon (12–4)' },
+  { id: 'evening', label: 'Evening (4–8)' },
+  { id: 'night', label: 'Night (8+ PM)' },
+];
+
+type AudioTypeFilter = 'all' | 'Original' | 'Dubbed';
+type SortMode = 'distance' | 'screens' | 'shows' | 'time_asc' | 'time_desc';
 
 export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
   currentCity,
@@ -43,12 +63,22 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
     );
   }, [currentCity, theatreShowtimesOverrides]);
   const [sizeFilter, setSizeFilter] = useState<'all' | TheatreSize>('all');
+  const [languageFilter, setLanguageFilter] = useState<string>('all');
+  const [audioTypeFilter, setAudioTypeFilter] = useState<AudioTypeFilter>('all');
+  const [timeFilter, setTimeFilter] = useState<ShowTimeBucket>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortMode, setSortMode] = useState<SortMode>('distance');
   const [selectedPinId, setSelectedPinId] = useState<string>(cityTheatres[0].id);
   const [expandedMatrixId, setExpandedMatrixId] = useState<string | null>(cityTheatres[0].id);
   const [mobileTab, setMobileTab] = useState<'list' | 'map'>('list');
   const [gpsFeedback, setGpsFeedback] = useState<string | null>(null);
+
+  const hasActiveShortlist =
+    sizeFilter !== 'all' ||
+    languageFilter !== 'all' ||
+    audioTypeFilter !== 'all' ||
+    timeFilter !== 'all' ||
+    searchQuery.trim().length > 0;
 
   const totalScreens = useMemo(
     () => cityTheatres.reduce((sum, t) => sum + (t.screensCount || 0), 0),
@@ -59,38 +89,113 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
     [cityTheatres]
   );
 
-  const visibleTheatres = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    let list =
-      sizeFilter === 'all'
-        ? cityTheatres
-        : cityTheatres.filter((t) => t.auditoriumSize === sizeFilter);
+  // Build full matrix + shortlist-filtered matrix + language summary per theatre
+  const theatreEntries = useMemo(() => {
+    return cityTheatres.map((theatre) => {
+      const fullMatrix = buildTheatreScreenMatrix(theatre, movies, currentCity);
+      const originalLangs = new Set<string>();
+      const dubbedLangs = new Set<string>();
+      fullMatrix.forEach((slot) => {
+        slot.screens.forEach((sc) => {
+          if (sc.audioType === 'Dubbed') dubbedLangs.add(sc.language);
+          else originalLangs.add(sc.language);
+        });
+      });
 
-    if (q) {
-      list = list.filter(
-        (t) =>
-          t.name.toLowerCase().includes(q) ||
-          t.address.toLowerCase().includes(q) ||
-          t.formats.toLowerCase().includes(q) ||
-          t.facilities.toLowerCase().includes(q)
-      );
-    }
+      const filteredMatrix: TimeSlotMatrixRow[] = fullMatrix
+        .filter((slot) => timeFilter === 'all' || slot.timeBucket === timeFilter)
+        .map((slot) => ({
+          ...slot,
+          screens: slot.screens.filter((sc) => {
+            if (languageFilter !== 'all' && sc.language !== languageFilter) return false;
+            if (audioTypeFilter !== 'all' && sc.audioType !== audioTypeFilter) return false;
+            return true;
+          }),
+        }))
+        .filter((slot) => slot.screens.length > 0);
+
+      const matchingShowsCount = filteredMatrix.reduce((sum, s) => sum + s.screens.length, 0);
+      const earliestMin =
+        filteredMatrix.length > 0
+          ? Math.min(...filteredMatrix.map((s) => s.minutes))
+          : Number.POSITIVE_INFINITY;
+      const latestMin =
+        filteredMatrix.length > 0 ? Math.max(...filteredMatrix.map((s) => s.minutes)) : -1;
+
+      return {
+        theatre,
+        fullMatrix,
+        filteredMatrix,
+        matchingShowsCount,
+        earliestMin,
+        latestMin,
+        originalLangs: Array.from(originalLangs),
+        dubbedLangs: Array.from(dubbedLangs),
+      };
+    });
+  }, [cityTheatres, movies, currentCity, languageFilter, audioTypeFilter, timeFilter]);
+
+  const visibleEntries = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    let list = theatreEntries.filter(({ theatre, filteredMatrix }) => {
+      if (sizeFilter !== 'all' && theatre.auditoriumSize !== sizeFilter) return false;
+      if (
+        (languageFilter !== 'all' || audioTypeFilter !== 'all' || timeFilter !== 'all') &&
+        filteredMatrix.length === 0
+      ) {
+        return false;
+      }
+      if (q) {
+        const hit =
+          theatre.name.toLowerCase().includes(q) ||
+          theatre.address.toLowerCase().includes(q) ||
+          theatre.formats.toLowerCase().includes(q) ||
+          theatre.facilities.toLowerCase().includes(q) ||
+          filteredMatrix.some((slot) =>
+            slot.screens.some(
+              (sc) =>
+                sc.movie.title.toLowerCase().includes(q) ||
+                sc.language.toLowerCase().includes(q)
+            )
+          );
+        if (!hit) return false;
+      }
+      return true;
+    });
 
     const sorted = [...list];
     if (sortMode === 'screens') {
-      sorted.sort((a, b) => (b.screensCount || 0) - (a.screensCount || 0));
+      sorted.sort((a, b) => (b.theatre.screensCount || 0) - (a.theatre.screensCount || 0));
     } else if (sortMode === 'shows') {
-      sorted.sort((a, b) => b.showtimes.length - a.showtimes.length);
+      sorted.sort((a, b) => b.matchingShowsCount - a.matchingShowsCount);
+    } else if (sortMode === 'time_asc') {
+      sorted.sort((a, b) => a.earliestMin - b.earliestMin || a.theatre.distanceKm - b.theatre.distanceKm);
+    } else if (sortMode === 'time_desc') {
+      sorted.sort((a, b) => b.latestMin - a.latestMin || a.theatre.distanceKm - b.theatre.distanceKm);
     } else {
-      sorted.sort((a, b) => a.distanceKm - b.distanceKm);
+      sorted.sort((a, b) => a.theatre.distanceKm - b.theatre.distanceKm);
     }
     return sorted;
-  }, [cityTheatres, sizeFilter, searchQuery, sortMode]);
+  }, [theatreEntries, sizeFilter, languageFilter, audioTypeFilter, timeFilter, searchQuery, sortMode]);
+
+  const visibleTheatres = useMemo(() => visibleEntries.map((e) => e.theatre), [visibleEntries]);
+
+  const resetAllShortlist = () => {
+    setSizeFilter('all');
+    setLanguageFilter('all');
+    setAudioTypeFilter('all');
+    setTimeFilter('all');
+    setSearchQuery('');
+    setSortMode('distance');
+  };
 
   useEffect(() => {
     setSelectedPinId(cityTheatres[0].id);
     setExpandedMatrixId(cityTheatres[0].id);
     setSizeFilter('all');
+    setLanguageFilter('all');
+    setAudioTypeFilter('all');
+    setTimeFilter('all');
     setSearchQuery('');
     setGpsFeedback(null);
   }, [currentCity, cityTheatres[0].id]);
@@ -219,10 +324,12 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                 );
               })}
 
-              <div className="inline-flex items-center gap-1 pl-2 border-l border-dark-outline-variant">
+              <div className="inline-flex items-center gap-1 pl-2 border-l border-dark-outline-variant flex-wrap">
                 <span className="font-label text-[11px] text-dark-on-surface-variant">SORT:</span>
                 {([
                   ['distance', 'Nearest'],
+                  ['time_asc', 'Earliest Show'],
+                  ['time_desc', 'Latest Show'],
                   ['screens', 'Most Screens'],
                   ['shows', 'Most Shows'],
                 ] as [SortMode, string][]).map(([id, label]) => (
@@ -240,6 +347,106 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                   </button>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Shortlist by Language (Original / Dubbed) & Show Time */}
+          <div className="flex flex-col gap-2.5 pt-3 border-t border-dark-outline-variant/70">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="font-label text-[11px] text-dark-on-surface-variant mr-1">
+                  LANGUAGE:
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={languageFilter === 'all'}
+                  onClick={() => setLanguageFilter('all')}
+                  className={`px-2.5 py-1 rounded border font-label text-[11px] cursor-pointer transition-colors ${
+                    languageFilter === 'all'
+                      ? 'bg-cinema-red border-cinema-red text-on-cinema-red'
+                      : 'bg-dark-surface-container border-dark-outline-variant text-dark-on-surface hover:border-metallic-gold'
+                  }`}
+                >
+                  All
+                </button>
+                {ALL_SHOW_LANGUAGES.map((lang) => {
+                  const active = languageFilter === lang;
+                  return (
+                    <button
+                      key={lang}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setLanguageFilter(lang)}
+                      className={`px-2.5 py-1 rounded border font-label text-[11px] cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-cinema-red border-cinema-red text-on-cinema-red'
+                          : 'bg-dark-surface-container border-dark-outline-variant text-dark-on-surface hover:border-metallic-gold'
+                      }`}
+                    >
+                      {lang}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="inline-flex items-center gap-1 p-0.5 rounded bg-dark-surface-container border border-dark-outline-variant">
+                {(['all', 'Original', 'Dubbed'] as AudioTypeFilter[]).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={audioTypeFilter === mode}
+                    onClick={() => setAudioTypeFilter(mode)}
+                    className={`px-2.5 py-1 rounded-sm font-label text-[10px] cursor-pointer transition-colors ${
+                      audioTypeFilter === mode
+                        ? 'bg-metallic-gold text-on-metallic-gold'
+                        : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                    }`}
+                  >
+                    {mode === 'all' ? 'All Audio' : mode === 'Dubbed' ? 'Dubbed Only' : 'Original'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="font-label text-[11px] text-dark-on-surface-variant mr-1">
+                  TIME:
+                </span>
+                {TIME_FILTERS.map((tf) => {
+                  const active = timeFilter === tf.id;
+                  return (
+                    <button
+                      key={tf.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setTimeFilter(tf.id)}
+                      className={`px-2.5 py-1 rounded border font-label text-[11px] cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-success border-success text-on-success'
+                          : 'bg-dark-surface-container border-dark-outline-variant text-dark-on-surface hover:border-success'
+                      }`}
+                    >
+                      {tf.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {hasActiveShortlist && (
+                <div className="flex items-center gap-2">
+                  <span className="font-label text-[11px] text-metallic-gold tabular-nums">
+                    SHORTLISTED: {visibleEntries.length} / {cityTheatres.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={resetAllShortlist}
+                    className="px-2.5 py-1 rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-metallic-gold hover:border-metallic-gold font-label text-[10px] cursor-pointer"
+                  >
+                    Clear All
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -282,7 +489,7 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
           aria-label={`Nearby Theatres in ${currentCity}`}
           className={`lg:col-span-7 flex flex-col gap-4 ${mobileTab === 'map' ? 'hidden lg:flex' : 'flex'}`}
         >
-          {visibleTheatres.map((theatre) => {
+          {visibleEntries.map(({ theatre, filteredMatrix, matchingShowsCount, originalLangs, dubbedLangs }) => {
             const isSelected = theatre.id === selectedTheatre.id;
             const sizeBadgeClass =
               theatre.auditoriumSize === 'big'
@@ -321,6 +528,24 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                     <p className="font-body text-body-sm text-dark-on-surface-variant">
                       {theatre.formats}
                     </p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {originalLangs.map((lang) => (
+                        <span
+                          key={`orig-${lang}`}
+                          className="px-1.5 py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-[10px] text-dark-on-surface"
+                        >
+                          {lang}
+                        </span>
+                      ))}
+                      {dubbedLangs.map((lang) => (
+                        <span
+                          key={`dub-${lang}`}
+                          className="px-1.5 py-0.5 rounded-sm bg-metallic-gold/10 border border-metallic-gold/50 font-label text-[10px] text-metallic-gold"
+                        >
+                          {lang} Dub
+                        </span>
+                      ))}
+                    </div>
                     <p className="font-body text-body-sm text-dark-on-surface-variant/80">
                       {theatre.address}
                     </p>
@@ -361,16 +586,16 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                   </div>
                 </div>
 
-                {/* Rotating 2–3 Screen Multi-Show Matrix (Big / Medium / Small) */}
+                {/* Rotating 2–3 Screen Multi-Show Matrix (Shortlisted by Time & Language) */}
                 {(() => {
                   const isMatrixOpen = expandedMatrixId === theatre.id;
-                  const screenMatrix = buildTheatreScreenMatrix(theatre, movies);
-                  const activeScreenCount = screenMatrix[0]?.screens.length || 3;
+                  const screenMatrix = filteredMatrix;
+                  const activeScreenCount = (theatre.screensCount || 3) >= 3 ? 3 : 2;
                   return (
                     <div className="flex flex-col gap-3 pt-2 border-t border-dark-outline-variant">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="font-label text-[11px] text-dark-on-surface-variant tabular-nums">
-                          {activeScreenCount} SCREENS ROTATING (BIG / MED / SMALL) · {theatre.showtimes.length} SHOW SLOTS
+                          {activeScreenCount} SCREENS ROTATING · {screenMatrix.length} SLOTS · {matchingShowsCount} MATCHING SHOWS
                         </span>
                         <div className="flex items-center gap-2">
                           <button
@@ -402,31 +627,47 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                       {!isMatrixOpen ? (
                         <div className="flex items-center justify-between gap-3 flex-wrap">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            {theatre.showtimes.map((st) => (
-                              <button
-                                key={st}
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  const row = screenMatrix.find((r) => r.showtime === st) || screenMatrix[0];
-                                  onBookTheatre(
-                                    theatre.id,
-                                    st,
-                                    row?.screens[0].movie.id,
-                                    row?.screens[0].size
-                                  );
-                                }}
-                                className="px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-success/40 hover:border-metallic-gold font-label text-[11px] tabular-nums text-success hover:text-metallic-gold cursor-pointer transition-colors"
-                              >
-                                {st}
-                              </button>
-                            ))}
+                            {screenMatrix.map((row) => {
+                              const lead = row.screens[0];
+                              const langCode = LANGUAGE_SHORT_CODES[lead.language] || lead.language.slice(0, 2).toUpperCase();
+                              return (
+                                <button
+                                  key={row.showtime}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onBookTheatre(
+                                      theatre.id,
+                                      row.showtime,
+                                      lead.movie.id,
+                                      lead.size,
+                                      lead.language,
+                                      lead.audioType
+                                    );
+                                  }}
+                                  className="px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-success/40 hover:border-metallic-gold font-label text-[11px] tabular-nums text-success hover:text-metallic-gold cursor-pointer transition-colors"
+                                >
+                                  {row.showtime}
+                                  <span className="ml-1 text-[9px] text-dark-on-surface-variant">
+                                    {langCode}{lead.audioType === 'Dubbed' ? ' DUB' : ''}
+                                  </span>
+                                </button>
+                              );
+                            })}
                           </div>
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              onBookTheatre(theatre.id);
+                              const first = screenMatrix[0]?.screens[0];
+                              onBookTheatre(
+                                theatre.id,
+                                first?.showtime,
+                                first?.movie.id,
+                                first?.size,
+                                first?.language,
+                                first?.audioType
+                              );
                             }}
                             className="px-3.5 py-1.5 rounded bg-cinema-red text-on-cinema-red hover:bg-light-primary font-label text-label-sm cursor-pointer shrink-0"
                           >
@@ -439,9 +680,9 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                           className="flex flex-col gap-2"
                         >
                           <p className="font-body text-[11px] text-dark-on-surface-variant">
-                            Different movies play simultaneously across Big (528), Medium (262), and Small (118) screens — rotating screen sizes for every next show. Click any screen to book.
+                            Different movies play simultaneously across Big (528), Medium (262), and Small (118) screens — including regional dubbed shows. Click any screen to book.
                           </p>
-                          <div className="flex flex-col gap-2 max-h-[340px] overflow-y-auto pr-1">
+                          <div className="flex flex-col gap-2 max-h-[360px] overflow-y-auto pr-1">
                             {screenMatrix.map((slot) => (
                               <div
                                 key={slot.showtime}
@@ -461,7 +702,9 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                                   className={`grid gap-2 ${
                                     slot.screens.length === 3
                                       ? 'grid-cols-1 sm:grid-cols-3'
-                                      : 'grid-cols-1 sm:grid-cols-2'
+                                      : slot.screens.length === 2
+                                        ? 'grid-cols-1 sm:grid-cols-2'
+                                        : 'grid-cols-1 sm:grid-cols-2'
                                   }`}
                                 >
                                   {slot.screens.map((sc) => {
@@ -480,7 +723,9 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                                             theatre.id,
                                             slot.showtime,
                                             sc.movie.id,
-                                            sc.size
+                                            sc.size,
+                                            sc.language,
+                                            sc.audioType
                                           )
                                         }
                                         className="rounded border border-dark-outline-variant bg-dark-surface-container-high hover:border-metallic-gold p-2 text-left flex flex-col gap-1 transition-colors cursor-pointer"
@@ -498,6 +743,17 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
                                         <span className="font-title text-body-sm font-semibold text-dark-on-surface truncate">
                                           {sc.movie.title}
                                         </span>
+                                        <div className="flex items-center gap-1 flex-wrap">
+                                          <span
+                                            className={`px-1.5 py-0.5 rounded font-label text-[9px] ${
+                                              sc.audioType === 'Dubbed'
+                                                ? 'bg-metallic-gold/20 border border-metallic-gold/50 text-metallic-gold'
+                                                : 'bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface'
+                                            }`}
+                                          >
+                                            {sc.language} · {sc.audioType.toUpperCase()}
+                                          </span>
+                                        </div>
                                         <div className="flex items-center justify-between text-[10px] text-dark-on-surface-variant tabular-nums">
                                           <span>{sc.format}</span>
                                           <span className={sc.soldPct >= 80 ? 'text-warning' : 'text-success'}>
@@ -520,17 +776,14 @@ export const TheatreDiscoveryView: React.FC<TheatreDiscoveryViewProps> = ({
             );
           })}
 
-          {visibleTheatres.length === 0 && (
+          {visibleEntries.length === 0 && (
             <div className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-10 text-center flex flex-col items-center gap-3">
               <p className="font-title text-title-md text-dark-on-surface">
-                No theatres in {currentCity} match your filter.
+                No theatres in {currentCity} match your time or language shortlist.
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSizeFilter('all');
-                  setSearchQuery('');
-                }}
+                onClick={resetAllShortlist}
                 className="px-4 py-2 rounded border border-metallic-gold text-metallic-gold font-label text-label-sm cursor-pointer"
               >
                 Reset Search &amp; Filters

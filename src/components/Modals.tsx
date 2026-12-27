@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { SUPPORTED_CITIES } from '../data/mockData';
 import type { Movie, Theatre } from '../types';
 
@@ -451,6 +451,112 @@ export const DirectionsModal: React.FC<DirectionsModalProps> = ({ theatre, city,
         >
           Done
         </button>
+      </div>
+    </div>
+  );
+};
+
+interface DemoVideoModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const DEMO_CHAPTERS = [
+  { label: 'Login & Sign Up', time: 0, display: '0:00' },
+  { label: 'Browse Movies', time: 11, display: '0:11' },
+  { label: 'Seats & 3D POV', time: 18, display: '0:18' },
+  { label: 'Smart Parking', time: 30, display: '0:30' },
+  { label: 'Food & Digital Pass', time: 35, display: '0:35' },
+  { label: 'Write a Review', time: 45, display: '0:45' },
+  { label: 'Ask Cinema AI', time: 54, display: '0:54' },
+];
+
+export const DemoVideoModal: React.FC<DemoVideoModalProps> = ({ open, onClose }) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  if (!open) return null;
+
+  const jumpTo = (seconds: number) => {
+    if (!videoRef.current) return;
+    videoRef.current.currentTime = seconds;
+    void videoRef.current.play();
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="demo-video-modal-title"
+      className="fixed inset-0 z-50 bg-midnight-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-4xl rounded-lg overflow-hidden bg-dark-surface-container-lowest border border-metallic-gold animate-view-in flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-dark-outline-variant bg-midnight-black">
+          <div className="flex flex-col gap-0.5">
+            <h3
+              id="demo-video-modal-title"
+              className="font-headline text-title-lg text-dark-on-surface"
+            >
+              FULL HOUSE — USER WALKTHROUGH
+            </h3>
+            <p className="font-body text-body-sm text-metallic-gold">
+              7-Step Demo · 1280×720 HD · 1:02
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="/demo/fullhouse-user-demo.mp4"
+              download="fullhouse-user-demo.mp4"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-cinema-red text-on-cinema-red font-label text-label-sm hover:bg-light-primary transition-colors"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                download
+              </span>
+              <span>Download MP4</span>
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close demo video"
+              className="w-9 h-9 rounded-full bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface hover:border hover:border-metallic-gold cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                close
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="bg-midnight-black aspect-video w-full">
+          <video
+            ref={videoRef}
+            src="/demo/fullhouse-user-demo.mp4"
+            poster="/demo/poster.jpg"
+            controls
+            autoPlay
+            playsInline
+            className="w-full h-full object-contain bg-midnight-black"
+          />
+        </div>
+
+        <div className="px-5 py-3 border-t border-dark-outline-variant bg-dark-surface-container-low flex flex-wrap items-center gap-2">
+          {DEMO_CHAPTERS.map((ch) => (
+            <button
+              key={ch.label}
+              type="button"
+              onClick={() => jumpTo(ch.time)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-dark-outline-variant bg-dark-surface-container-lowest text-body-sm text-dark-on-surface hover:border-metallic-gold hover:text-metallic-gold transition-colors cursor-pointer"
+            >
+              <span className="font-label text-label-sm text-metallic-gold tabular-nums">
+                {ch.display}
+              </span>
+              <span>{ch.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

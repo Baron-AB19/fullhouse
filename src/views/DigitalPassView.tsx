@@ -78,7 +78,7 @@ export const DigitalPassView: React.FC<DigitalPassViewProps> = ({
       label: 'Master QR (All 3)',
       caption: `${booking.id}-MASTER`,
       badge: 'UNIFIED ENTRY + F&B + PARKING',
-      title: `${booking.movieTitle} (${booking.format})`,
+      title: `${booking.movieTitle} (${booking.format}${booking.language ? ` · ${booking.language}${booking.audioType === 'Dubbed' ? ' Dub' : ''}` : ''})`,
     },
     entry: {
       label: 'Cinema Entry',
@@ -122,6 +122,7 @@ export const DigitalPassView: React.FC<DigitalPassViewProps> = ({
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-headline text-title-md sm:text-title-lg text-dark-on-surface">
                   {booking.movieTitle.toUpperCase()} · {booking.format.toUpperCase()}
+                  {booking.language ? ` · ${booking.language.toUpperCase()}${booking.audioType === 'Dubbed' ? ' DUB' : ''}` : ''}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">
                   CONFIRMED

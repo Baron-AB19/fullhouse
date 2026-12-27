@@ -43,6 +43,8 @@ export const INITIAL_MOVIES: Movie[] = [
     ageRating: 'UA 13+',
     reviewsCount: '14.8k reviews',
     matchScore: 98,
+    originalLanguage: 'English',
+    dubbedLanguages: ['Tamil', 'Hindi', 'Telugu', 'Kannada', 'Malayalam'],
   },
   {
     id: 'velvet-rain',
@@ -58,6 +60,8 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'HOLLYWOOD',
     badgeVariant: 'dark',
     matchScore: 92,
+    originalLanguage: 'English',
+    dubbedLanguages: ['Hindi', 'Tamil', 'Telugu'],
   },
   {
     id: 'vazhiye-veeran',
@@ -73,6 +77,8 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'KOLLYWOOD',
     badgeVariant: 'dark',
     matchScore: 94,
+    originalLanguage: 'Tamil',
+    dubbedLanguages: ['Telugu', 'Malayalam', 'Kannada', 'Hindi'],
   },
   {
     id: 'darbar-e-ishq',
@@ -88,6 +94,8 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'BOLLYWOOD',
     badgeVariant: 'dark',
     matchScore: 91,
+    originalLanguage: 'Hindi',
+    dubbedLanguages: ['Tamil', 'Telugu', 'Malayalam'],
   },
   {
     id: 'obsidian-protocol',
@@ -103,6 +111,8 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'AI PICK · 98%',
     badgeVariant: 'gold',
     matchScore: 98,
+    originalLanguage: 'English',
+    dubbedLanguages: ['Tamil', 'Hindi', 'Telugu', 'Malayalam'],
   },
   {
     id: 'midnight-sovereign',
@@ -118,6 +128,8 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'NEXT FRIDAY',
     badgeVariant: 'gold',
     releaseDate: 'Releasing Next Friday',
+    originalLanguage: 'English',
+    dubbedLanguages: ['Hindi', 'Tamil', 'Telugu'],
   },
   {
     id: 'kaveri-chronicles',
@@ -133,6 +145,8 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'KOLLYWOOD',
     badgeVariant: 'dark',
     releaseDate: 'Releasing Jan 8',
+    originalLanguage: 'Tamil',
+    dubbedLanguages: ['Telugu', 'Kannada', 'Malayalam', 'Hindi'],
   },
   {
     id: 'royal-mirage',
@@ -148,8 +162,47 @@ export const INITIAL_MOVIES: Movie[] = [
     badge: 'BOLLYWOOD',
     badgeVariant: 'dark',
     releaseDate: 'Releasing Jan 15',
+    originalLanguage: 'Hindi',
+    dubbedLanguages: ['Tamil', 'Telugu'],
   },
 ];
+
+export const LANGUAGE_SHORT_CODES: Record<string, string> = {
+  English: 'EN',
+  Tamil: 'TA',
+  Hindi: 'HI',
+  Telugu: 'TE',
+  Kannada: 'KN',
+  Malayalam: 'ML',
+};
+
+export const ALL_SHOW_LANGUAGES = [
+  'English',
+  'Tamil',
+  'Hindi',
+  'Telugu',
+  'Kannada',
+  'Malayalam',
+] as const;
+
+export function getMovieLanguages(movie: Movie): {
+  original: string;
+  dubbed: string[];
+  all: string[];
+} {
+  const defaultOrig =
+    movie.industry === 'kollywood'
+      ? 'Tamil'
+      : movie.industry === 'bollywood'
+        ? 'Hindi'
+        : 'English';
+  const original = movie.originalLanguage || defaultOrig;
+  const dubbed =
+    movie.dubbedLanguages && movie.dubbedLanguages.length > 0
+      ? movie.dubbedLanguages.filter((l) => l !== original)
+      : ['Tamil', 'Hindi', 'Telugu'].filter((l) => l !== original);
+  return { original, dubbed, all: [original, ...dubbed] };
+}
 
 export const THEATRES_BY_CITY: Record<string, Theatre[]> = RAW_THEATRES_BY_CITY;
 

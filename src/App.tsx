@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import {
   AiConciergeDrawer,
+  DemoVideoModal,
   DirectionsModal,
   LocationModal,
   TrailerModal,
@@ -163,7 +164,10 @@ export default function App() {
   const [aiOpen, setAiOpen] = useState(false);
   const [trailerMovie, setTrailerMovie] = useState<Movie | null>(null);
   const [directionsTheatre, setDirectionsTheatre] = useState<Theatre | null>(null);
+  const [demoVideoOpen, setDemoVideoOpen] = useState(false);
   const [selectedScreenSize, setSelectedScreenSize] = useState<TheatreSize | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
+  const [selectedAudioType, setSelectedAudioType] = useState<'Original' | 'Dubbed' | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -261,6 +265,8 @@ export default function App() {
 
   const handleBookMovie = (movieId: string, showtime?: string, theatreId?: string) => {
     setSelectedScreenSize(null);
+    setSelectedLanguage(null);
+    setSelectedAudioType(null);
     setState((prev) => ({
       ...prev,
       selectedMovieId: movieId,
@@ -274,9 +280,13 @@ export default function App() {
     theatreId: string,
     showtime?: string,
     movieId?: string,
-    screenSize?: TheatreSize
+    screenSize?: TheatreSize,
+    language?: string,
+    audioType?: 'Original' | 'Dubbed'
   ) => {
     setSelectedScreenSize(screenSize || null);
+    setSelectedLanguage(language || null);
+    setSelectedAudioType(audioType || null);
     setState((prev) => ({
       ...prev,
       selectedTheatreId: theatreId,
@@ -289,9 +299,13 @@ export default function App() {
   const handleSwitchBookingSlot = (
     movieId: string,
     showtime: string,
-    screenSize: TheatreSize
+    screenSize: TheatreSize,
+    language?: string,
+    audioType?: 'Original' | 'Dubbed'
   ) => {
     setSelectedScreenSize(screenSize);
+    setSelectedLanguage(language || null);
+    setSelectedAudioType(audioType || null);
     setState((prev) => ({
       ...prev,
       selectedMovieId: movieId,
@@ -939,6 +953,8 @@ export default function App() {
           theatre={selectedTheatre}
           showtime={state.selectedShowtime}
           initialScreenSize={selectedScreenSize}
+          initialLanguage={selectedLanguage}
+          initialAudioType={selectedAudioType}
           currentCity={state.currentCity}
           maintenanceSeatIds={state.maintenanceSeatIds}
           parkingBays={activeBookingBays}
@@ -1107,6 +1123,13 @@ export default function App() {
               >
                 Rewards
               </button>
+              <button
+                type="button"
+                onClick={() => setDemoVideoOpen(true)}
+                className="hover:text-metallic-gold cursor-pointer"
+              >
+                Demo Video
+              </button>
             </div>
             <span
               onClick={() => {
@@ -1149,6 +1172,10 @@ export default function App() {
         theatre={directionsTheatre}
         city={state.currentCity}
         onClose={() => setDirectionsTheatre(null)}
+      />
+      <DemoVideoModal
+        open={demoVideoOpen}
+        onClose={() => setDemoVideoOpen(false)}
       />
       {/* Floating Dark/Light toggle on standalone pages without the primary header */}
       {!showPrimaryHeader && (

@@ -1,5 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { getTheatresForCity } from '../data/mockData';
+import {
+  ALL_SHOW_LANGUAGES,
+  getMovieLanguages,
+  getTheatresForCity,
+  LANGUAGE_SHORT_CODES,
+} from '../data/mockData';
 import type { CommunityReview, Industry, Movie } from '../types';
 import { CinemaImage } from '../components/CinemaImage';
 
@@ -34,19 +39,25 @@ export const MovieDiscoveryView: React.FC<MovieDiscoveryViewProps> = ({
   );
   const [statusTab, setStatusTab] = useState<'now_showing' | 'upcoming'>('now_showing');
   const [industry, setIndustry] = useState<Industry>('all');
+  const [languageFilter, setLanguageFilter] = useState<string>('all');
   const [activeSearchBanner, setActiveSearchBanner] = useState<string | null>(null);
 
   const heroMovie = movies.find((m) => m.id === 'eclipse-horizon') || movies[0];
+  const heroLangs = getMovieLanguages(heroMovie);
   const cityTheatres = getTheatresForCity(currentCity);
 
   const gridMovies = useMemo(() => {
     return movies.filter((m) => {
-      if (statusTab === 'now_showing' && m.id === 'eclipse-horizon') return false;
+      if (statusTab === 'now_showing' && m.id === 'eclipse-horizon' && languageFilter === 'all') return false;
       if (m.status !== statusTab) return false;
       if (industry !== 'all' && m.industry !== industry) return false;
+      if (languageFilter !== 'all') {
+        const langs = getMovieLanguages(m);
+        if (!langs.all.includes(languageFilter)) return false;
+      }
       return true;
     });
-  }, [movies, statusTab, industry]);
+  }, [movies, statusTab, industry, languageFilter]);
 
   const handleFindShows = () => {
     const q = searchQuery.toLowerCase();
@@ -148,6 +159,16 @@ export const MovieDiscoveryView: React.FC<MovieDiscoveryViewProps> = ({
                 Hollywood · {heroMovie.genre} · {heroMovie.duration} · {heroMovie.ageRating} · TMDB{' '}
                 {heroMovie.rating} ★ ({heroMovie.reviewsCount})
               </p>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="px-2 py-0.5 rounded-sm bg-dark-surface-container-high border border-metallic-gold/60 font-label text-[11px] text-metallic-gold">
+                  {heroLangs.original} (Original)
+                </span>
+                {heroLangs.dubbed.length > 0 && (
+                  <span className="px-2 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-[12px] text-dark-on-surface-variant">
+                    Dubbed: {heroLangs.dubbed.join(' · ')}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="flex flex-col gap-4">
@@ -248,6 +269,43 @@ export const MovieDiscoveryView: React.FC<MovieDiscoveryViewProps> = ({
           </div>
         </div>
 
+        {/* Audio & Regional Dubbed Language Filter */}
+        <div className="flex items-center gap-2 flex-wrap -mt-2">
+          <span className="font-label text-[11px] text-dark-on-surface-variant mr-1">
+            LANGUAGE / DUB:
+          </span>
+          <button
+            type="button"
+            aria-pressed={languageFilter === 'all'}
+            onClick={() => setLanguageFilter('all')}
+            className={`px-3 py-1 rounded border font-label text-[11px] cursor-pointer transition-colors ${
+              languageFilter === 'all'
+                ? 'bg-metallic-gold border-metallic-gold text-on-metallic-gold'
+                : 'bg-dark-surface-container-low border-dark-outline-variant text-dark-on-surface hover:border-metallic-gold'
+            }`}
+          >
+            All Languages
+          </button>
+          {ALL_SHOW_LANGUAGES.map((lang) => {
+            const active = languageFilter === lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setLanguageFilter(lang)}
+                className={`px-3 py-1 rounded border font-label text-[11px] cursor-pointer transition-colors ${
+                  active
+                    ? 'bg-metallic-gold border-metallic-gold text-on-metallic-gold'
+                    : 'bg-dark-surface-container-low border-dark-outline-variant text-dark-on-surface hover:border-metallic-gold'
+                }`}
+              >
+                {lang}
+              </button>
+            );
+          })}
+        </div>
+
         <div
           className={`grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch ${
             gridMovies.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
@@ -255,6 +313,7 @@ export const MovieDiscoveryView: React.FC<MovieDiscoveryViewProps> = ({
         >
           {gridMovies.map((movie) => {
             const isAiPick = movie.badgeVariant === 'gold';
+            const langs = getMovieLanguages(movie);
             return (
               <article
                 key={movie.id}
@@ -284,11 +343,21 @@ export const MovieDiscoveryView: React.FC<MovieDiscoveryViewProps> = ({
                   )}
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between gap-4">
-                  <div className="flex flex-col gap-1">
+                  <div className="flex flex-col gap-1.5">
                     <h3 className="font-title text-title-lg text-dark-on-surface">{movie.title}</h3>
                     <p className="font-body text-body-sm text-dark-on-surface-variant">
                       {movie.genre} · {movie.duration} · {movie.format}
                     </p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="px-1.5 py-0.5 rounded-sm bg-dark-surface-container-high border border-metallic-gold/50 font-label text-[10px] text-metallic-gold">
+                        {langs.original}
+                      </span>
+                      {langs.dubbed.length > 0 && (
+                        <span className="font-body text-[11px] text-dark-on-surface-variant">
+                          Dub: {langs.dubbed.map((d) => LANGUAGE_SHORT_CODES[d] || d).join(', ')}
+                        </span>
+                      )}
+                    </div>
                     <p className="font-body text-body-sm text-metallic-gold tabular-nums">
                       {movie.status === 'now_showing'
                         ? `${movie.rating} ★ · ${movie.showsCount} Shows Nearby`
@@ -311,14 +380,17 @@ export const MovieDiscoveryView: React.FC<MovieDiscoveryViewProps> = ({
         {gridMovies.length === 0 && (
           <div className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-10 text-center flex flex-col items-center gap-3">
             <p className="font-title text-title-md text-dark-on-surface">
-              No titles match this industry filter.
+              No titles match this industry or language filter.
             </p>
             <button
               type="button"
-              onClick={() => setIndustry('all')}
+              onClick={() => {
+                setIndustry('all');
+                setLanguageFilter('all');
+              }}
               className="px-4 py-2 rounded border border-metallic-gold text-metallic-gold font-label text-label-lg cursor-pointer"
             >
-              Show All Industries
+              Show All Movies
             </button>
           </div>
         )}
