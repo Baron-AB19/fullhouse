@@ -131,6 +131,8 @@
     --color-on-success: #FFFFFF;
     --color-warning: #B45309;
     --color-on-warning: #FFFFFF;
+    --color-dark-error: #B91C1C;
+    --color-dark-on-error: #FFFFFF;
     --color-dark-tertiary: #0284C7;
     --color-dark-on-tertiary: #FFFFFF;
   }

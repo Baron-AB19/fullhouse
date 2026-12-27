@@ -3,7 +3,7 @@ import { QrCodeSvg } from '../components/QrCodeSvg';
 import type { BookingRecord } from '../types';
 
 interface DigitalPassViewProps {
-  booking: BookingRecord;
+  booking: BookingRecord | null;
   onBack: () => void;
   onOpenRewards: () => void;
   onOpenReviews?: () => void;
@@ -23,11 +23,48 @@ export const DigitalPassView: React.FC<DigitalPassViewProps> = ({
   const [countdownSec, setCountdownSec] = useState(1 * 3600 + 42 * 60 + 15);
 
   useEffect(() => {
+    if (!booking) return;
     const id = window.setInterval(() => {
       setCountdownSec((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [booking]);
+
+  if (!booking) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-dark-surface animate-view-in">
+        <div className="w-full max-w-md rounded-xl bg-dark-surface-container-low border border-metallic-gold/40 p-8 text-center flex flex-col items-center gap-4">
+          <span className="w-12 h-12 rounded-lg bg-dark-surface-container-high flex items-center justify-center text-metallic-gold">
+            <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
+              confirmation_number
+            </span>
+          </span>
+          <h1 className="font-headline text-headline-md text-dark-on-surface">
+            No Active Pass Yet
+          </h1>
+          <p className="font-body text-body-md text-dark-on-surface-variant">
+            Book a movie to get your entry, food pickup, and parking QR pass here.
+          </p>
+          <div className="flex items-center gap-3 mt-1">
+            <button
+              type="button"
+              onClick={onBack}
+              className="h-10 px-5 rounded-md bg-cinema-red text-on-cinema-red hover:bg-light-primary font-label text-label-sm cursor-pointer"
+            >
+              Browse Movies
+            </button>
+            <button
+              type="button"
+              onClick={onOpenRewards}
+              className="h-10 px-5 rounded-md border border-metallic-gold text-metallic-gold hover:bg-dark-surface-container-high font-label text-label-sm cursor-pointer"
+            >
+              Rewards
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const formatHMS = (s: number) => {
     const h = Math.floor(s / 3600);

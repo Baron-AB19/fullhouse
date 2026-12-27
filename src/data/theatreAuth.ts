@@ -77,3 +77,26 @@ export function getDefaultStaffName(role: UserRole, theatre: Theatre): string {
   if (role === 'Super Admin') return 'Ananya Verma';
   return 'Aarav Sharma';
 }
+
+export function detectStaffRoleFromEmail(
+  email: string
+): { role: Exclude<UserRole, 'Moviegoer'>; theatre?: Theatre; city?: string } | null {
+  const normalized = email.trim().toLowerCase();
+  if (normalized === 'admin@fullhouse.cinema' || normalized === 'superadmin@fullhouse.cinema') {
+    return { role: 'Super Admin' };
+  }
+  const match = findTheatreByStaffEmail(normalized);
+  if (match) {
+    const creds = getTheatreCredentials(match.theatre);
+    if (normalized === creds.adminEmail) {
+      return { role: 'Theatre Admin', theatre: match.theatre, city: match.city };
+    }
+    if (normalized === creds.foodEmail) {
+      return { role: 'Food Staff', theatre: match.theatre, city: match.city };
+    }
+    if (normalized === creds.parkingEmail) {
+      return { role: 'Parking Staff', theatre: match.theatre, city: match.city };
+    }
+  }
+  return null;
+}

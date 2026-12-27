@@ -101,7 +101,13 @@ export const RewardsView: React.FC<RewardsViewProps> = ({
         <div className="lg:col-span-7 flex flex-col gap-3">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="px-2.5 py-0.5 rounded-full bg-metallic-gold text-on-metallic-gold font-label text-label-sm">
-              {loyaltyPoints >= 3000 ? 'PLATINUM PREMIERE MEMBER' : 'GOLD PREMIERE MEMBER'}
+              {loyaltyPoints >= 3000
+                ? 'PLATINUM PREMIERE MEMBER'
+                : loyaltyPoints >= 1000
+                  ? 'GOLD PREMIERE MEMBER'
+                  : loyaltyPoints > 0
+                    ? 'SILVER MEMBER'
+                    : 'NEW MEMBER'}
             </span>
             <span className="font-body text-body-sm text-dark-on-surface-variant tabular-nums">
               {toPlatinum > 0 ? `${toPlatinum.toLocaleString('en-IN')} pts to Platinum` : 'Top Tier Unlocked'}
@@ -243,6 +249,19 @@ export const RewardsView: React.FC<RewardsViewProps> = ({
           )}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          {history.length === 0 && (
+            <article className="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-5 flex flex-col justify-between gap-2">
+              <span className="font-label text-label-sm text-dark-on-surface-variant">
+                NO BOOKINGS YET
+              </span>
+              <h3 className="font-title text-title-md text-dark-on-surface">
+                Start at 0 Points
+              </h3>
+              <p className="font-body text-body-sm text-dark-on-surface-variant">
+                Book your first show to unlock your QR pass, booking history, and loyalty points.
+              </p>
+            </article>
+          )}
           {history.map((b) => (
             <article
               key={b.id}

@@ -236,7 +236,7 @@ export interface AppState {
   selectedMovieId: string;
   selectedTheatreId: string;
   selectedShowtime: string;
-  activeBooking: BookingRecord;
+  activeBooking: BookingRecord | null;
   history: BookingRecord[];
   loyaltyPoints: number;
   redeemedVouchers: RewardRedemption[];

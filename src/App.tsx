@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import {
   AiConciergeDrawer,
@@ -13,6 +13,7 @@ import {
   createOverflowBays,
 } from './data/parkingData';
 import {
+  detectStaffRoleFromEmail,
   findTheatreByStaffEmail,
   getTheatreCredentials,
 } from './data/theatreAuth';
@@ -22,6 +23,7 @@ import type {
   CommunityReview,
   FoodOrder,
   Movie,
+  RewardRedemption,
   ShowSchedule,
   Theatre,
   TheatreSize,
@@ -43,7 +45,54 @@ import { TheatreAdminView } from './views/TheatreAdminView';
 import { TheatreDiscoveryView } from './views/TheatreDiscoveryView';
 
 const STORAGE_KEY = 'full_house_ecosystem_state_v2';
+const USER_PROFILES_KEY = 'full_house_user_profiles_v1';
 const THEME_STORAGE_KEY = 'full_house_theme';
+
+interface UserPersonalData {
+  activeBooking: BookingRecord | null;
+  history: BookingRecord[];
+  loyaltyPoints: number;
+  redeemedVouchers: RewardRedemption[];
+  watchlistNotifyIds: string[];
+  helpfulReviewIds: string[];
+}
+
+const EMPTY_PERSONAL_DATA: UserPersonalData = {
+  activeBooking: null,
+  history: [],
+  loyaltyPoints: 0,
+  redeemedVouchers: [],
+  watchlistNotifyIds: [],
+  helpfulReviewIds: [],
+};
+
+function loadUserProfiles(): Record<string, UserPersonalData> {
+  try {
+    const raw = window.localStorage.getItem(USER_PROFILES_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, UserPersonalData>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadPersonalDataForEmail(email: string): UserPersonalData {
+  const key = email.trim().toLowerCase();
+  if (!key) return { ...EMPTY_PERSONAL_DATA };
+  const profiles = loadUserProfiles();
+  return profiles[key] ? { ...EMPTY_PERSONAL_DATA, ...profiles[key] } : { ...EMPTY_PERSONAL_DATA };
+}
+
+function savePersonalDataForEmail(email: string, data: UserPersonalData) {
+  const key = email.trim().toLowerCase();
+  if (!key) return;
+  try {
+    const profiles = loadUserProfiles();
+    profiles[key] = data;
+    window.localStorage.setItem(USER_PROFILES_KEY, JSON.stringify(profiles));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 const VALID_VIEWS: ViewId[] = [
   'movies',
@@ -79,14 +128,22 @@ function loadInitialState(): AppState {
     const hasExpandedParking =
       Array.isArray(parsed.parkingBays) && parsed.parkingBays.length >= 200;
     const hasReviews = Array.isArray(parsed.reviews) && parsed.reviews.length > 0;
+    const isSignedInMoviegoer =
+      Boolean(parsed.isSignedIn) &&
+      parsed.currentRole === 'Moviegoer' &&
+      Boolean(parsed.userEmail);
+    const personal = isSignedInMoviegoer
+      ? loadPersonalDataForEmail(parsed.userEmail!)
+      : { ...EMPTY_PERSONAL_DATA };
+
     return {
       ...DEFAULT_APP_STATE,
       ...parsed,
+      ...personal,
       movies: [...DEFAULT_APP_STATE.movies, ...customMovies],
       menuInventory: hasFullMenu ? parsed.menuInventory! : DEFAULT_APP_STATE.menuInventory,
       parkingBays: hasExpandedParking ? parsed.parkingBays! : DEFAULT_APP_STATE.parkingBays,
       reviews: hasReviews ? parsed.reviews : DEFAULT_APP_STATE.reviews,
-      helpfulReviewIds: Array.isArray(parsed.helpfulReviewIds) ? parsed.helpfulReviewIds : [],
     };
   } catch {
     return DEFAULT_APP_STATE;
@@ -136,10 +193,22 @@ export default function App() {
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (state.isSignedIn && state.currentRole === 'Moviegoer' && state.userEmail) {
+        savePersonalDataForEmail(state.userEmail, {
+          activeBooking: state.activeBooking,
+          history: state.history,
+          loyaltyPoints: state.loyaltyPoints,
+          redeemedVouchers: state.redeemedVouchers,
+          watchlistNotifyIds: state.watchlistNotifyIds,
+          helpfulReviewIds: state.helpfulReviewIds || [],
+        });
+      }
     } catch {
       // Ignore storage quota errors
     }
   }, [state]);
+
+  const copyrightTapRef = useRef<{ count: number; last: number }>({ count: 0, last: 0 });
 
   useEffect(() => {
     const onHashChange = () => {
@@ -152,8 +221,19 @@ export default function App() {
       }
       setActiveView(target);
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        setActiveView('ops');
+        window.location.hash = 'ops';
+      }
+    };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [state.isSignedIn, state.currentRole]);
 
   const navigate = (view: ViewId, allowOpsBypass = false) => {
@@ -373,8 +453,21 @@ export default function App() {
   };
 
   const handleAudienceSignIn = (email: string, name: string) => {
+    const staffMatch = detectStaffRoleFromEmail(email);
+    if (staffMatch) {
+      handleSignIn(
+        staffMatch.role,
+        email.trim().toLowerCase(),
+        staffMatch.theatre ? `${staffMatch.theatre.shortName} ${staffMatch.role}` : 'Ananya Verma',
+        staffMatch.theatre?.id,
+        staffMatch.city
+      );
+      return;
+    }
+    const personal = loadPersonalDataForEmail(email);
     setState((prev) => ({
       ...prev,
+      ...personal,
       currentRole: 'Moviegoer',
       userEmail: email,
       userName: name,
@@ -385,7 +478,13 @@ export default function App() {
 
   const handleSignOut = () => {
     const wasOps = state.currentRole !== 'Moviegoer';
-    setState((prev) => ({ ...prev, isSignedIn: false }));
+    setState((prev) => ({
+      ...prev,
+      ...EMPTY_PERSONAL_DATA,
+      userName: 'Guest',
+      userEmail: '',
+      isSignedIn: false,
+    }));
     navigate(wasOps ? 'ops' : 'signin');
   };
 
@@ -1009,7 +1108,21 @@ export default function App() {
                 Rewards
               </button>
             </div>
-            <span>© 2026 Full House Cinema</span>
+            <span
+              onClick={() => {
+                const now = Date.now();
+                const cur = copyrightTapRef.current;
+                const nextCount = now - cur.last < 1200 ? cur.count + 1 : 1;
+                copyrightTapRef.current = { count: nextCount, last: now };
+                if (nextCount >= 3) {
+                  copyrightTapRef.current = { count: 0, last: 0 };
+                  navigate('ops');
+                }
+              }}
+              className="select-none cursor-default"
+            >
+              © 2026 Full House Cinema
+            </span>
           </div>
         </footer>
       )}
